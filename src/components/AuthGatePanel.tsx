@@ -1,0 +1,221 @@
+import { useState } from 'react';
+import { Globe, Lock, LogIn, Mail, ShieldCheck } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { LegalComplianceModal, type LegalTab } from '@/components/LegalComplianceModal';
+import {
+  API_BASE_URL,
+  getActiveApiBaseUrl,
+  isNativeCapacitor,
+  setSavedApiBaseUrl,
+} from '@/lib/runtime-config';
+
+interface AuthGatePanelProps {
+  title: string;
+  subtitle: string;
+  badgeText?: string;
+}
+
+export function AuthGatePanel({
+  title,
+  subtitle,
+  badgeText = 'Acesso Protegido · PostgreSQL + RBAC',
+}: AuthGatePanelProps) {
+  const { signInWithGoogle, signInWithEmail, authError } = useAuth();
+  const [busy, setBusy] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
+  const [serverUrlInput, setServerUrlInput] = useState(() => getActiveApiBaseUrl());
+  const [serverSavedMsg, setServerSavedMsg] = useState<string | null>(null);
+  const showNativeServerConfig = isNativeCapacitor() && !API_BASE_URL;
+
+  async function handleGoogleSignIn() {
+    if (showNativeServerConfig && serverUrlInput.trim()) {
+      setSavedApiBaseUrl(serverUrlInput);
+    }
+    setBusy(true);
+    try {
+      await signInWithGoogle();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleEmailSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!email.trim() || !password) return;
+    if (showNativeServerConfig && serverUrlInput.trim()) {
+      setSavedApiBaseUrl(serverUrlInput);
+    }
+    setBusy(true);
+    try {
+      await signInWithEmail({ email, password });
+    } catch {
+      // authError displays feedback
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function handleSaveServerUrl() {
+    const saved = setSavedApiBaseUrl(serverUrlInput);
+    if (!saved) {
+      setServerSavedMsg('Indique um URL válido (https://...run.app).');
+      return;
+    }
+    setServerUrlInput(saved);
+    setServerSavedMsg(`Servidor guardado: ${saved}`);
+  }
+
+  return (
+    <div className="min-h-[calc(100vh-4rem)] bg-slide-bg text-slide-ink flex items-center justify-center p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      <div className="w-full max-w-md rounded-3xl bg-slide-paper-ink border border-white/10 p-6 sm:p-8 shadow-2xl space-y-5">
+        <div className="flex items-center gap-3">
+          <img
+            src="/mobus-logo-1024.png"
+            alt="MôBus"
+            className="w-12 h-12 rounded-2xl object-contain p-1 border border-white/15 bg-black shrink-0"
+          />
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-slide-accent">
+              {badgeText}
+            </div>
+            <h1 className="text-xl font-black text-slide-paper leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
+              {title}
+            </h1>
+          </div>
+        </div>
+
+        <p className="text-xs text-slide-dim leading-relaxed">{subtitle}</p>
+
+        <div className="rounded-2xl bg-slide-bg border border-white/10 p-3.5 space-y-1.5 text-xs text-slide-dim">
+          <div className="flex items-center gap-2 text-slide-paper font-bold">
+            <ShieldCheck className="w-4 h-4 text-slide-ok shrink-0" />
+            <span>Acesso Exclusivo a Contas Autorizadas</span>
+          </div>
+          <p className="text-[11px] leading-relaxed">
+            As contas de Encarregado, Motorista e Escola são criadas exclusivamente pela Administração MôBus. Não é possível criar conta diretamente na app.
+          </p>
+        </div>
+
+        {authError && (
+          <div className="rounded-xl bg-slide-accent/15 border border-slide-accent/40 p-3 text-xs text-red-200">
+            {authError}
+          </div>
+        )}
+
+        {showNativeServerConfig && (
+          <div className="rounded-2xl bg-slide-bg border border-white/10 p-3 space-y-2 text-xs">
+            <div className="flex items-center gap-2 font-bold text-slide-paper">
+              <Globe className="w-3.5 h-3.5 text-slide-accent shrink-0" />
+              <span>Servidor MôBus (URL Cloud Run)</span>
+            </div>
+            <div className="flex gap-2">
+              <input
+                type="url"
+                autoCapitalize="none"
+                autoCorrect="off"
+                value={serverUrlInput}
+                onChange={(e) => {
+                  setServerUrlInput(e.target.value);
+                  setServerSavedMsg(null);
+                }}
+                placeholder="https://seu-servico.run.app"
+                className="flex-1 min-w-0 rounded-xl bg-slide-paper-ink border border-white/10 px-3 py-2 text-white outline-none focus:border-slide-accent"
+              />
+              <button
+                type="button"
+                onClick={handleSaveServerUrl}
+                className="rounded-xl bg-white/10 hover:bg-white/20 px-3 py-2 font-bold text-white shrink-0 cursor-pointer"
+              >
+                Guardar
+              </button>
+            </div>
+            {serverSavedMsg && (
+              <p className="text-[11px] text-slide-ok">{serverSavedMsg}</p>
+            )}
+          </div>
+        )}
+
+        {/* Username / Email & Password Login Only (Accounts Created in Admin Panel) */}
+        <form onSubmit={handleEmailSubmit} className="space-y-2.5 text-xs">
+          <input
+            required
+            type="text"
+            autoCapitalize="none"
+            autoCorrect="off"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Utilizador ou e-mail (ex: admin)"
+            className="w-full rounded-xl bg-slide-bg border border-white/10 px-3.5 py-2.5 text-white outline-none focus:border-slide-accent"
+          />
+          <input
+            required
+            type="password"
+            minLength={6}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Palavra-passe"
+            className="w-full rounded-xl bg-slide-bg border border-white/10 px-3.5 py-2.5 text-white outline-none focus:border-slide-accent"
+          />
+          <button
+            type="submit"
+            disabled={busy}
+            className="w-full rounded-2xl bg-slide-ok text-white py-3 px-4 font-black shadow hover:opacity-95 disabled:opacity-50 transition cursor-pointer inline-flex items-center justify-center gap-2"
+          >
+            <Mail className="w-4 h-4" />
+            <span>{busy ? 'A autenticar...' : 'Entrar com Credenciais'}</span>
+          </button>
+        </form>
+
+        <div className="flex items-center gap-3 text-[10px] uppercase tracking-wider text-slide-dim">
+          <div className="h-px flex-1 bg-white/10" />
+          <span>ou</span>
+          <div className="h-px flex-1 bg-white/10" />
+        </div>
+
+        <button
+          type="button"
+          onClick={handleGoogleSignIn}
+          disabled={busy}
+          className="w-full rounded-2xl bg-slide-accent text-white py-3 px-4 text-xs font-black shadow-lg hover:opacity-95 active:scale-[0.98] disabled:opacity-50 transition cursor-pointer inline-flex items-center justify-center gap-2"
+        >
+          {busy ? <Lock className="w-4 h-4 animate-pulse" /> : <LogIn className="w-4 h-4" />}
+          <span>{busy ? 'A autenticar sessão...' : 'Entrar com Google (E-mail Autorizado)'}</span>
+        </button>
+
+        <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slide-dim">
+          <button
+            type="button"
+            onClick={() => setLegalTab('privacy')}
+            className="hover:text-white underline cursor-pointer"
+          >
+            Política de Privacidade
+          </button>
+          <span>·</span>
+          <button
+            type="button"
+            onClick={() => setLegalTab('terms')}
+            className="hover:text-white underline cursor-pointer"
+          >
+            Termos de Serviço
+          </button>
+          <span>·</span>
+          <button
+            type="button"
+            onClick={() => setLegalTab('deletion')}
+            className="hover:text-white underline cursor-pointer"
+          >
+            Eliminação de Conta
+          </button>
+        </div>
+      </div>
+
+      <LegalComplianceModal
+        open={legalTab !== null}
+        initialTab={legalTab ?? 'privacy'}
+        onClose={() => setLegalTab(null)}
+      />
+    </div>
+  );
+}
