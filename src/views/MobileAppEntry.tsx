@@ -437,15 +437,22 @@ export function MobileAppEntry({ mode }: MobileAppEntryProps) {
   }, [mode, isAuthenticated, capabilities.canAccessDriverApp, driverData?.trips, apiFetch]);
 
   if (authLoading) {
+    const isDriver = mode === 'driver';
     return (
-      <div className="min-h-[calc(100vh-3.5rem)] bg-slide-bg text-slide-ink grid place-items-center text-xs text-slide-dim">
+      <div
+        className={`min-h-[calc(100dvh-3.5rem)] grid place-items-center text-xs ${
+          isDriver ? 'bg-[#141417] text-white/70' : 'bg-[#f6f6f7] text-neutral-600'
+        }`}
+      >
         <div className="flex flex-col items-center gap-3">
           <img
-            src="/mobus-logo-1024.png"
+            src={isDriver ? '/mobus-logo-dark.png' : '/mobus-logo-light.png'}
             alt="MôBus"
-            className="w-16 h-16 rounded-2xl object-contain bg-black p-1.5 border border-white/15 shadow-lg"
+            width={1019}
+            height={646}
+            draggable={false}
+            className="w-[clamp(140px,42vw,185px)] h-auto select-none object-contain"
           />
-          <span>A carregar sessão MôBus...</span>
         </div>
       </div>
     );
@@ -453,15 +460,7 @@ export function MobileAppEntry({ mode }: MobileAppEntryProps) {
 
   if (!isAuthenticated) {
     return (
-      <AuthGatePanel
-        title={mode === 'driver' ? 'MôBus Motorista · App Oficial' : 'MôBus Cliente · App Encarregado'}
-        subtitle={
-          mode === 'driver'
-            ? 'Inicie sessão com a sua conta autorizada de motorista para aceder ao manifesto da rota, GPS real e validação de PIN no servidor.'
-            : 'Inicie sessão para acompanhar em tempo real os seus educandos vinculados, gerar códigos PIN seguros e consultar faturas.'
-        }
-        badgeText={mode === 'driver' ? 'Entregável App Store / Play Store · Motorista' : 'Entregável App Store / Play Store · Cliente'}
-      />
+      <AuthGatePanel variant={mode === 'driver' ? 'driver' : 'client'} />
     );
   }
 

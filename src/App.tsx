@@ -144,7 +144,7 @@ export default function App() {
   // Standalone production builds (no hub navbar, no simulator, no slides, no unrelated modules)
   if (APP_TARGET === "client") {
     return (
-      <div className="min-h-screen bg-slide-bg text-slide-ink flex flex-col font-sans">
+      <div className="min-h-screen bg-[#f6f6f7] text-[#111113] flex flex-col font-sans">
         <Suspense fallback={<ViewFallback />}>
           <MobileAppEntry mode="client" />
         </Suspense>

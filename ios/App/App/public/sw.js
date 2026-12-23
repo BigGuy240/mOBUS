@@ -81,7 +81,7 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "1872c500de691dce40960bb85481de07"
   }, {
     "url": "index.html",
-    "revision": "da9649fd71b757509be7ebdc12fa2b3c"
+    "revision": "8731866ccb75de9466c9cecb52d0cb5d"
   }, {
     "url": "assets/web-DoPyf4v8.js",
     "revision": null
@@ -89,7 +89,7 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "url": "assets/web-CxsSRswS.js",
     "revision": null
   }, {
-    "url": "assets/useTelemetrySocket-BXf0PimN.js",
+    "url": "assets/useTelemetrySocket-BbhbSSk2.js",
     "revision": null
   }, {
     "url": "assets/smartphone-BZTHxySQ.js",
@@ -104,7 +104,7 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "url": "assets/rolldown-runtime-BCiCTKAo.js",
     "revision": null
   }, {
-    "url": "assets/pptxgen.es-inISUyeP.js",
+    "url": "assets/pptxgen.es-CXgWnE0E.js",
     "revision": null
   }, {
     "url": "assets/phone-BJWpdJUL.js",
@@ -119,13 +119,13 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "url": "assets/invoice-pdf-vh-t_kPv.css",
     "revision": null
   }, {
-    "url": "assets/invoice-pdf-ClYSf4yp.js",
+    "url": "assets/invoice-pdf-DrmQRisR.js",
     "revision": null
   }, {
-    "url": "assets/index-CyEnluZl.js",
+    "url": "assets/index-CoHNmXgw.css",
     "revision": null
   }, {
-    "url": "assets/index-BYwiqnSg.css",
+    "url": "assets/index-8MDZtqko.js",
     "revision": null
   }, {
     "url": "assets/dist-BD91r3g6.js",
@@ -137,28 +137,28 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "url": "assets/circle-check-B5Zi65yH.js",
     "revision": null
   }, {
-    "url": "assets/admin-dashboard-EoDr2_ww.js",
+    "url": "assets/admin-dashboard-CD_K94e9.js",
     "revision": null
   }, {
     "url": "assets/__vite-browser-external-DGgK3jMU.js",
     "revision": null
   }, {
-    "url": "assets/SchoolPortalView-DuRH1P0r.js",
+    "url": "assets/SchoolPortalView-DqwWLBdM.js",
     "revision": null
   }, {
-    "url": "assets/NativeMobileApp-CfGOKTQr.js",
+    "url": "assets/NativeMobileApp-DEaTvGjA.js",
     "revision": null
   }, {
-    "url": "assets/MobileAppEntry-EZT9fzd5.js",
+    "url": "assets/MobileAppEntry-B5bK_jP2.js",
     "revision": null
   }, {
-    "url": "assets/DeckView-BPPmXuCZ.js",
+    "url": "assets/DeckView-RTh2c9yF.js",
     "revision": null
   }, {
-    "url": "assets/ContractRequestPage-Djxb_4Yg.js",
+    "url": "assets/ContractRequestPage-DEl2k5_m.js",
     "revision": null
   }, {
-    "url": "assets/AdminView-C222QXWc.js",
+    "url": "assets/AdminView-BMMUMy5b.js",
     "revision": null
   }, {
     "url": "apple-touch-icon.png",
